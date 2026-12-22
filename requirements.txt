@@ -1,0 +1,24 @@
+# Shared core (everyone)
+numpy>=1.26
+pyyaml>=6.0
+pydantic>=2.6
+python-dotenv>=1.0
+confluent-kafka>=2.4
+
+# Storage clients (ingestion, models, agent)
+influxdb-client>=1.43
+psycopg[binary]>=3.1
+
+# Backend / webhook (simulator commands, agent)
+fastapi>=0.110
+uvicorn>=0.29
+
+# Models and experiments
+pandas>=2.2
+scikit-learn>=1.4
+xgboost>=2.0
+matplotlib>=3.8
+jupyter>=1.0
+
+# Tests
+pytest>=8.0

@@ -1,0 +1,26 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# data and model files (too large for git; see data/README.md)
+data/raw/*
+!data/raw/.gitkeep
+data/generated/
+models/registry/**/*.pkl
+models/registry/**/*.onnx
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# dashboard
+dashboard/node_modules/

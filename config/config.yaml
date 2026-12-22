@@ -1,0 +1,58 @@
+# Single configuration file for the whole system (RFC: one config file + fixed seed).
+# Change values here, not in code.
+
+seed: 42
+
+fleet:
+  n_vehicles: 50             # raise to 50 once the pipeline is stable
+  n_cells: 96                # cells in series per pack
+  n_temp_probes: 12          # each probe covers n_cells / n_temp_probes neighbouring cells
+  capacity_ah: 150.0
+  initial_soc: 0.9
+
+simulation:
+  telemetry_interval_s: 10   # one telemetry message per vehicle every 10 s of simulated time
+  internal_step_s: 1         # physics step inside the simulator
+  duration_s: 3600           # simulated time per run
+  speed_factor: 60           # simulated seconds per real second (1 = real time); 0 = as fast as possible
+  start_time: "2026-12-01T08:00:00Z"
+
+battery_model:               # placeholder values; replaced by the Oxford calibration (Week 8)
+  r0_mohm_mean: 1.2
+  r0_mohm_std: 0.05          # healthy cell-to-cell spread
+  r1_mohm: 0.8
+  c1_f: 20000.0
+  thermal_mass_j_per_k: 900.0
+  cooling_w_per_k: 0.6
+  ambient_c: 20.0
+
+faults:
+  enabled: true
+  vehicles_with_fault: 1     # how many vehicles get one weak cell
+  r0_multiplier: 2.5         # weak cell resistance relative to a healthy one
+  onset_s: 600               # simulated time when the fault appears
+
+ops_stream:
+  weather_every_s: 900
+  speed_every_s: 60
+  delay_s: [0, 120]          # random network delay range
+  duplicate_prob: 0.02
+  # out-of-order delivery follows from the random delays
+
+kafka:
+  telemetry_topic: ev-telemetry-stream
+  ops_topic: ev-ops-stream
+
+ingestion:
+  alignment_wait_s: 30
+  ranges:                    # physical limits (check I2); outside -> flagged, not dropped
+    cell_voltage_v: [2.5, 4.3]
+    temperature_c: [-30.0, 80.0]
+    pack_current_a: [-600.0, 600.0]
+  stuck_probe_samples: 30    # check I4: same value for this many readings while current is high
+  stuck_probe_min_current_a: 100.0
+
+safety:
+  critical_temp_c: 60.0
+  bms_cutoff_temp_c: 65.0
+  bms_min_cell_voltage_v: 2.8
